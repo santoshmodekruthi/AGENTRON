@@ -1,0 +1,149 @@
+export interface ContactPerson {
+  id: string;
+  role: string;
+  category: 'Faculty Coordinator' | 'Student Coordinator';
+  name: string;
+  phone: string;
+  telHref: string;
+  designation: string;
+}
+
+export interface OrganizingClub {
+  id: string;
+  name: string;
+  logoSrc: string;
+  frameBg: string;
+  accent: string;
+}
+
+export const EVENT_CONFIG = {
+  eventName: 'AGENTRON',
+  eventType: '24-HOUR HACKATHON',
+  eventTypeTitle: '24-Hour Hackathon',
+  institution: "VIGNAN'S INSTITUTE OF INFORMATION TECHNOLOGY",
+  institutionTitle: "Vignan's Institute of Information Technology",
+  department: 'Department of CSE (Artificial Intelligence)',
+  badgeLabel: 'CONDUCTED BY: DEPARTMENT OF CSE (ARTIFICIAL INTELLIGENCE)',
+  mainTagline: 'Build the Future of Autonomous Intelligence',
+  supportingTagline: 'BUILD. INNOVATE. CREATE.',
+
+  // Official Event Details
+  eventDatesDisplay: 'December 29th & 30th',
+  teamSizeDisplay: '2–4 members',
+  registrationFeeDisplay: '₹1,000 per team',
+  themeDisplay: 'Agentic AI',
+
+  showCountdown: true,
+  eventStartIso: '2026-12-29T00:00:00+05:30',
+  eventDateDisplay: 'December 29th & 30th',
+
+  teamSizeMin: 2,
+  teamSizeMax: 4,
+
+  /**
+   * Optional backend registration endpoint.
+   * Leave as null to run the validated local confirmation & payload preview mode.
+   */
+  registrationEndpoint: null as string | null,
+
+  perks: [
+    {
+      id: 'cash-prizes',
+      title: 'Cash Prizes',
+      description: 'Exciting cash rewards for top-performing autonomous intelligence solutions.',
+      accent: '#EAB308',
+    },
+    {
+      id: 'swags',
+      title: 'Exciting Swags',
+      description: 'Exclusive AGENTRON hackathon merchandise and developer collectibles.',
+      accent: '#0077FF',
+    },
+    {
+      id: 'food',
+      title: 'Food & Refreshments',
+      description: 'Meals, snacks, and energizing refreshments provided throughout the 24 hours.',
+      accent: '#00A8CC',
+    },
+    {
+      id: 'certificates',
+      title: 'Certificates for All Participants',
+      description: 'Official participation certificates issued to every competing builder.',
+      accent: '#2563EB',
+    },
+    {
+      id: 'mentorship',
+      title: 'Mentorship',
+      description: 'Direct technical guidance and architecture reviews from mentors.',
+      accent: '#D97706',
+    },
+  ],
+
+  organizingClubs: [
+    {
+      id: 'algozenith',
+      name: 'ALGOZENITH VIIT CREW',
+      logoSrc: '/assets/clubs/algozenith-viit.jpg',
+      frameBg: '#FFFFFF',
+      accent: '#0066FF',
+    },
+    {
+      id: 'igniters',
+      name: 'IGNITERS CLUB VIIT',
+      logoSrc: '/assets/clubs/igniters-viit.jpg',
+      frameBg: '#FFFFFF',
+      accent: '#FFC400',
+    },
+    {
+      id: 'hackerrank',
+      name: 'HACKERRANK CREW VIIT',
+      logoSrc: '/assets/clubs/hackerrank-viit.jpg',
+      frameBg: '#0E141E',
+      accent: '#10B981',
+    },
+    {
+      id: 'ieee-cis',
+      name: 'IEEE STUDENT BRANCH & IEEE COMPUTATIONAL INTELLIGENCE SOCIETY',
+      logoSrc: '/assets/clubs/ieee-cis-viit.jpg',
+      frameBg: '#F4F8FF',
+      accent: '#00B8D9',
+    },
+    {
+      id: 'gdg',
+      name: 'GDG ON CAMPUS VIIT',
+      logoSrc: '/assets/clubs/gdg-viit.jpg',
+      frameBg: '#000000',
+      accent: '#38BDF8',
+    },
+  ] as OrganizingClub[],
+
+  contacts: [
+    {
+      id: 'faculty-sainadh',
+      category: 'Faculty Coordinator',
+      role: 'FACULTY COORDINATOR',
+      name: 'Mr. B A V L Sainadh',
+      phone: '8500505033',
+      telHref: 'tel:+918500505033',
+      designation: 'Department of CSE (Artificial Intelligence)',
+    },
+    {
+      id: 'student-sampath',
+      category: 'Student Coordinator',
+      role: 'STUDENT COORDINATOR',
+      name: 'N. Sai Sampath Vasu',
+      phone: '7382183616',
+      telHref: 'tel:+917382183616',
+      designation: 'Student Coordinator • AGENTRON',
+    },
+    {
+      id: 'student-revanth',
+      category: 'Student Coordinator',
+      role: 'STUDENT COORDINATOR',
+      name: 'S. Revanth Kumar',
+      phone: '8106037155',
+      telHref: 'tel:+918106037155',
+      designation: 'Student Coordinator • AGENTRON',
+    },
+  ] as ContactPerson[],
+};

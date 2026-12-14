@@ -1,0 +1,150 @@
+import React from 'react';
+import { Calendar, PhoneCall } from 'lucide-react';
+import { EVENT_CONFIG } from '../data/eventConfig';
+import { AgentronLogo } from './AgentronLogo';
+
+const FOOTER_NAV = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'Event Details' },
+  { id: 'perks', label: 'Perks & Rewards' },
+  { id: 'organizing-clubs', label: 'Organising Clubs' },
+  { id: 'registration', label: 'Register Now' },
+  { id: 'contact', label: 'Coordinators' },
+];
+
+export const Footer: React.FC = () => {
+  return (
+    <footer
+      style={{
+        position: 'relative',
+        borderTop: '1px solid rgba(0, 229, 255, 0.28)',
+        background: 'linear-gradient(180deg, #070B10 0%, #000000 100%)',
+        color: '#E2E8F0',
+        paddingBlock: '3.25rem 2rem',
+        zIndex: 2,
+      }}
+    >
+      <div className="container">
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+            gap: '2rem',
+            paddingBottom: '2rem',
+            borderBottom: '1px solid rgba(0, 229, 255, 0.18)',
+          }}
+        >
+          <div>
+            <AgentronLogo size="sm" />
+            <p
+              className="font-display"
+              style={{ color: '#FFFFFF', fontSize: '0.96rem', fontWeight: 700, marginTop: '0.75rem' }}
+            >
+              {EVENT_CONFIG.eventName} – {EVENT_CONFIG.eventTypeTitle}
+            </p>
+            <p style={{ color: '#CBD5E1', fontSize: '0.88rem', marginTop: '0.3rem' }}>
+              {EVENT_CONFIG.department}
+            </p>
+            <p style={{ color: '#CBD5E1', fontSize: '0.88rem', marginTop: '0.2rem' }}>
+              {EVENT_CONFIG.institutionTitle}
+            </p>
+            <div
+              className="font-mono"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                color: '#00E5FF',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                marginTop: '0.6rem',
+              }}
+            >
+              <Calendar size={14} />
+              <span>{EVENT_CONFIG.eventDatesDisplay}</span>
+            </div>
+          </div>
+
+          <div>
+            <div
+              className="font-mono"
+              style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', color: '#00E5FF', marginBottom: '0.75rem' }}
+            >
+              NAVIGATION
+            </div>
+            <ul style={{ listStyle: 'none', display: 'grid', gap: '0.45rem' }}>
+              {FOOTER_NAV.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    style={{ fontSize: '0.88rem', color: '#E2E8F0', fontWeight: 500 }}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <div
+              className="font-mono"
+              style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', color: '#00E5FF', marginBottom: '0.75rem' }}
+            >
+              COORDINATOR CONTACTS
+            </div>
+            <div style={{ display: 'grid', gap: '0.65rem' }}>
+              {EVENT_CONFIG.contacts.map((c) => (
+                <div key={c.id} style={{ fontSize: '0.86rem', color: '#F8FAFC' }}>
+                  <div style={{ fontWeight: 700 }}>
+                    {c.name}{' '}
+                    <span style={{ color: '#94A3B8', fontWeight: 500 }}>({c.category})</span>
+                  </div>
+                  <a
+                    href={c.telHref}
+                    className="font-mono"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      color: '#00E5FF',
+                      fontWeight: 600,
+                      fontSize: '0.82rem',
+                      marginTop: '0.15rem',
+                    }}
+                  >
+                    <PhoneCall size={13} />
+                    <span>{c.phone}</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div
+          style={{
+            paddingTop: '1.25rem',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            gap: '0.75rem',
+            fontSize: '0.78rem',
+            color: '#94A3B8',
+          }}
+        >
+          <span>
+            {EVENT_CONFIG.eventName} – {EVENT_CONFIG.eventTypeTitle} • {EVENT_CONFIG.institutionTitle}
+          </span>
+          <span className="font-mono" style={{ color: '#00E5FF', fontWeight: 600 }}>
+            {EVENT_CONFIG.supportingTagline}
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+};
