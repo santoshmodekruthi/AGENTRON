@@ -81,13 +81,11 @@ export const AgentronLogo: React.FC<AgentronLogoProps> = ({
             alignItems: 'center',
           }}
         >
-          <span className="metallic-text">AGEN</span>
+          <span style={{ color: '#FFFFFF' }}>AGEN</span>
           <span
             style={{
-              background: 'linear-gradient(135deg, #00E5FF 0%, #14F1D9 100%)',
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
-              color: 'transparent',
+              color: '#00E5FF',
+              textShadow: '0 0 18px rgba(0, 229, 255, 0.55)',
             }}
           >
             TRON

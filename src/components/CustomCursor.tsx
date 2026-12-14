@@ -4,6 +4,7 @@ export const CustomCursor: React.FC = () => {
   const ringRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [hovering, setHovering] = useState(false);
 
   useEffect(() => {
@@ -21,6 +22,7 @@ export const CustomCursor: React.FC = () => {
     let raf = 0;
 
     const onMove = (e: MouseEvent) => {
+      setVisible(true);
       targetX = e.clientX;
       targetY = e.clientY;
       if (dotRef.current) {
@@ -54,7 +56,7 @@ export const CustomCursor: React.FC = () => {
     };
   }, []);
 
-  if (!enabled) return null;
+  if (!enabled || !visible) return null;
 
   return (
     <>

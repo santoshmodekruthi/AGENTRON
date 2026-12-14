@@ -117,8 +117,9 @@ export const Contact: React.FC = () => {
                     className={`btn-cyber ${isFaculty ? 'btn-cyber-red' : 'btn-cyber-primary'}`}
                     style={{
                       flex: 1,
-                      padding: '0.72rem 1rem',
-                      fontSize: '0.78rem',
+                      padding: '0.72rem 1.35rem',
+                      fontSize: '0.76rem',
+                      letterSpacing: '0.04em',
                     }}
                   >
                     <PhoneCall size={15} />

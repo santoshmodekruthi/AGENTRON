@@ -97,14 +97,11 @@ export const Hero: React.FC = () => {
             >
               <AgentronLogo size="lg" showWordmark={false} />
               <span style={{ display: 'inline-flex', alignItems: 'center' }}>
-                <span className="metallic-text">AGEN</span>
+                <span style={{ color: '#FFFFFF' }}>AGEN</span>
                 <span
                   style={{
-                    background: 'linear-gradient(135deg, #00E5FF 0%, #14F1D9 100%)',
-                    WebkitBackgroundClip: 'text',
-                    backgroundClip: 'text',
-                    color: 'transparent',
-                    filter: 'drop-shadow(0 0 24px rgba(0, 229, 255, 0.55))',
+                    color: '#00E5FF',
+                    textShadow: '0 0 26px rgba(0, 229, 255, 0.65)',
                   }}
                 >
                   TRON
