@@ -24,12 +24,12 @@ export const Contact: React.FC = () => {
         <div className="section-header">
           <div className="section-eyebrow">
             <span className="section-eyebrow-dot" />
-            <span>COORDINATORS</span>
+            <span>CONTACT US</span>
           </div>
           <h2 className="section-title metallic-text">CONNECT WITH THE AGENTRON TEAM</h2>
           <p className="section-subtitle">
-            Contact our Faculty and Student Coordinators directly for event details, team
-            registration, or campus assistance.
+            Contact our Faculty and Student Coordinators directly for event details, participation
+            queries, or campus assistance.
           </p>
         </div>
 

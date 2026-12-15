@@ -1,22 +1,33 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Menu, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
+import { Menu, RotateCcw, Users, Volume2, VolumeX, X } from 'lucide-react';
 import { AgentronLogo } from './AgentronLogo';
 import { soundEngine } from '../utils/soundEngine';
 
+export type AppView = 'home' | 'coordinators';
+
 interface NavbarProps {
+  activeView: AppView;
   activeSection: string;
+  onNavigateHome: (sectionId?: string) => void;
+  onOpenCoordinators: () => void;
   onReplayIntro: () => void;
 }
 
-const NAV_ITEMS = [
+const HOME_NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'Details' },
   { id: 'perks', label: 'Perks' },
   { id: 'organizing-clubs', label: 'Clubs' },
-  { id: 'contact', label: 'Coordinators' },
+  { id: 'contact', label: 'Contact Us' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, onReplayIntro }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  activeView,
+  activeSection,
+  onNavigateHome,
+  onOpenCoordinators,
+  onReplayIntro,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [muted, setMuted] = useState(soundEngine.isMuted());
@@ -31,10 +42,16 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onReplayIntro }) 
     };
   }, []);
 
-  const handleNavClick = (id: string) => {
+  const handleHomeNavClick = (id: string) => {
     soundEngine.playUiClick();
     setMobileOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    onNavigateHome(id);
+  };
+
+  const handleCoordinatorsClick = () => {
+    soundEngine.playUiClick();
+    setMobileOpen(false);
+    onOpenCoordinators();
   };
 
   return (
@@ -70,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onReplayIntro }) 
           href="#home"
           onClick={(e) => {
             e.preventDefault();
-            handleNavClick('home');
+            handleHomeNavClick('home');
           }}
           aria-label="AGENTRON Home"
         >
@@ -79,15 +96,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onReplayIntro }) 
 
         {/* Center Command Pill */}
         <nav aria-label="Primary Navigation" className="desktop-nav-pill">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+          {HOME_NAV_ITEMS.map((item) => {
+            const isActive = activeView === 'home' && activeSection === item.id;
             return (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavClick(item.id);
+                  handleHomeNavClick(item.id);
                 }}
                 onMouseEnter={() => soundEngine.playUiHover()}
                 className="font-display"
@@ -113,6 +130,49 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onReplayIntro }) 
               </a>
             );
           })}
+
+          <span
+            aria-hidden="true"
+            style={{
+              width: '1px',
+              height: '18px',
+              background: 'rgba(0, 229, 255, 0.25)',
+              marginInline: '0.2rem',
+            }}
+          />
+
+          <button
+            type="button"
+            onClick={handleCoordinatorsClick}
+            onMouseEnter={() => soundEngine.playUiHover()}
+            className="font-display"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.38rem',
+              fontSize: '0.7rem',
+              fontWeight: 700,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              padding: '0.46rem 0.9rem',
+              color: activeView === 'coordinators' ? '#FFFFFF' : '#14F1D9',
+              background:
+                activeView === 'coordinators'
+                  ? 'linear-gradient(135deg, rgba(0, 229, 255, 0.28), rgba(20, 241, 217, 0.22))'
+                  : 'rgba(20, 241, 217, 0.08)',
+              border:
+                activeView === 'coordinators'
+                  ? '1px solid rgba(20, 241, 217, 0.85)'
+                  : '1px solid rgba(20, 241, 217, 0.32)',
+              boxShadow:
+                activeView === 'coordinators' ? '0 0 18px rgba(20, 241, 217, 0.35)' : 'none',
+              clipPath: 'polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%)',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            <Users size={13} />
+            <span>Coordinators</span>
+          </button>
         </nav>
 
         {/* Right Controls */}
@@ -160,19 +220,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onReplayIntro }) 
             {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
           </button>
 
-          <a
-            href="#registration"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('registration');
-            }}
-            className="btn-cyber btn-cyber-red nav-register-btn"
-            style={{ padding: '0.6rem 1.2rem', fontSize: '0.72rem' }}
-          >
-            <span>Register Now</span>
-            <ArrowRight size={14} />
-          </a>
-
           <button
             type="button"
             onClick={() => {
@@ -218,9 +265,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onReplayIntro }) 
           .mobile-menu-toggle {
             display: inline-flex !important;
           }
-          .nav-register-btn {
-            display: none !important;
-          }
         }
       `}</style>
 
@@ -241,45 +285,62 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onReplayIntro }) 
             backdropFilter: 'blur(18px)',
           }}
         >
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick(item.id);
-              }}
-              className="font-display"
-              style={{
-                padding: '0.72rem 0.85rem',
-                fontSize: '0.78rem',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                border:
-                  activeSection === item.id
+          {HOME_NAV_ITEMS.map((item) => {
+            const isActive = activeView === 'home' && activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleHomeNavClick(item.id);
+                }}
+                className="font-display"
+                style={{
+                  padding: '0.72rem 0.85rem',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  border: isActive
                     ? '1px solid #00E5FF'
                     : '1px solid rgba(0, 191, 255, 0.22)',
-                background:
-                  activeSection === item.id ? 'rgba(0, 191, 255, 0.2)' : 'rgba(6, 24, 58, 0.65)',
-                color: '#F8FAFC',
-              }}
-            >
-              {item.label}
-            </a>
-          ))}
-          <a
-            href="#registration"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('registration');
+                  background: isActive ? 'rgba(0, 191, 255, 0.2)' : 'rgba(6, 24, 58, 0.65)',
+                  color: '#F8FAFC',
+                }}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+          <button
+            type="button"
+            onClick={handleCoordinatorsClick}
+            className="font-display"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.45rem',
+              padding: '0.72rem 0.85rem',
+              fontSize: '0.78rem',
+              fontWeight: 700,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              border:
+                activeView === 'coordinators'
+                  ? '1px solid #14F1D9'
+                  : '1px solid rgba(20, 241, 217, 0.45)',
+              background:
+                activeView === 'coordinators'
+                  ? 'rgba(20, 241, 217, 0.22)'
+                  : 'rgba(10, 24, 34, 0.85)',
+              color: '#14F1D9',
             }}
-            className="btn-cyber btn-cyber-red"
-            style={{ gridColumn: '1 / -1', marginTop: '0.25rem' }}
           >
-            <span>Register Now</span>
-            <ArrowRight size={16} />
-          </a>
+            <Users size={15} />
+            <span>Coordinators</span>
+          </button>
         </div>
       )}
     </header>

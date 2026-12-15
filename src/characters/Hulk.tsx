@@ -40,10 +40,10 @@ export const Hulk: React.FC<CharacterProps> = ({
         dust: dustRef.current as unknown as HTMLElement,
       });
 
-      // Idle heavy breathing & shoulder heave
+      // Idle heavy breathing, gamma rim pulse & subtle ground shockwave shimmer
       gsap.to(bodyRef.current, {
-        scaleY: 1.03,
-        scaleX: 1.015,
+        scaleY: 1.036,
+        scaleX: 1.018,
         transformOrigin: 'center bottom',
         duration: 1.75,
         repeat: -1,
@@ -51,6 +51,36 @@ export const Hulk: React.FC<CharacterProps> = ({
         ease: 'sine.inOut',
         delay: 1.5,
       });
+      gsap.to(fistRef.current, {
+        y: 3.5,
+        duration: 1.75,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.5,
+      });
+      gsap.to(smokeRef.current, {
+        scale: 1.08,
+        opacity: 0.9,
+        transformOrigin: 'center center',
+        duration: 2.1,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.5,
+      });
+      gsap.fromTo(
+        shockwaveRef.current,
+        { opacity: 0.28, scale: 0.72, transformOrigin: 'center center' },
+        {
+          opacity: 0,
+          scale: 1.38,
+          duration: 2.6,
+          repeat: -1,
+          ease: 'power2.out',
+          delay: 1.8,
+        }
+      );
     }, rootRef);
 
     return () => ctx.revert();

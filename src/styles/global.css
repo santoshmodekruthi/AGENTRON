@@ -4,8 +4,8 @@
   --bg-primary: #000000;
   --bg-secondary: #080c12;
   --bg-charcoal: #0d131b;
-  --bg-surface: rgba(11, 16, 23, 0.84);
-  --bg-viewport: linear-gradient(155deg, rgba(6, 10, 16, 0.94) 0%, rgba(12, 18, 26, 0.9) 55%, rgba(2, 4, 8, 0.98) 100%);
+  --bg-surface: rgba(5, 9, 20, 0.72);
+  --bg-viewport: rgba(5, 9, 20, 0.72);
 
   --electric-blue: #00b8d9;
   --electric-blue-bright: #00e5ff;
@@ -38,7 +38,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-primary);
+  background-color: #07080c;
   color: var(--text-primary);
   overflow-x: hidden;
   font-size: 16px;
@@ -46,16 +46,21 @@ html {
 
 body {
   font-family: var(--font-body);
-  background:
-    radial-gradient(circle at 16% 14%, rgba(0, 229, 255, 0.1) 0%, transparent 38%),
-    radial-gradient(circle at 84% 24%, rgba(20, 241, 217, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 50% 60%, rgba(0, 229, 255, 0.05) 0%, transparent 48%),
-    linear-gradient(180deg, #000000 0%, #070b10 38%, #0b1017 72%, #000000 100%);
+  background: #07080c;
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+}
+
+h1:not(.metallic-text):not(.gold-text),
+h2:not(.metallic-text):not(.gold-text),
+h3:not(.metallic-text):not(.gold-text),
+h4:not(.metallic-text):not(.gold-text),
+p,
+.section-subtitle {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -110,6 +115,8 @@ textarea {
 
 .section-shell {
   position: relative;
+  z-index: 1;
+  background: transparent;
   padding-block: 5rem;
   overflow: hidden;
 }
@@ -148,24 +155,27 @@ textarea {
 }
 
 .metallic-text {
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #e2e8f0 45%,
-    #94a3b8 76%,
-    #67e8f9 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 2px 16px rgba(0, 229, 255, 0.22));
+  color: #ffffff;
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.9),
+    0 0 22px rgba(0, 229, 255, 0.38);
 }
 
 .gold-text {
-  background: linear-gradient(135deg, #fde047 0%, #ffc400 50%, #f59e0b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #ffc400;
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.9),
+    0 0 18px rgba(255, 196, 0, 0.38);
+}
+
+.hero-title-agentron {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 10;
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.95),
+    0 0 24px rgba(0, 240, 255, 0.75);
 }
 
 .section-eyebrow {
@@ -221,10 +231,10 @@ textarea {
 /* Dark Charcoal Glass HUD Panel */
 .hud-panel {
   position: relative;
-  background: linear-gradient(155deg, rgba(13, 19, 27, 0.9) 0%, rgba(5, 8, 12, 0.94) 100%);
+  background: rgba(5, 9, 20, 0.72);
   border: 1px solid rgba(0, 229, 255, 0.28);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   clip-path: polygon(
     14px 0,
     100% 0,
@@ -255,6 +265,8 @@ textarea {
   position: relative;
   background: var(--bg-viewport);
   border: 1.5px solid rgba(0, 229, 255, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   box-shadow:
     0 24px 54px rgba(0, 0, 0, 0.78),
     inset 0 0 40px rgba(0, 229, 255, 0.12);

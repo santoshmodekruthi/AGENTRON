@@ -23,6 +23,8 @@ export const Ultron: React.FC<CharacterProps> = ({
   const eyesRef = useRef<SVGGElement>(null);
   const pulseRef = useRef<SVGCircleElement>(null);
   const glitchRef = useRef<SVGRectElement>(null);
+  const chestCoreRef = useRef<SVGPolygonElement>(null);
+  const sparksRef = useRef<SVGGElement>(null);
   const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
@@ -39,9 +41,20 @@ export const Ultron: React.FC<CharacterProps> = ({
         glitchLayer: glitchRef.current as unknown as HTMLElement,
       });
 
-      // Idle mechanical micro-head sweep & red energy pulse
+      // Menacing robotic hover tilt, eye/chest core pulses & subtle red cyber-sparks
+      gsap.to(chassisRef.current, {
+        y: -5,
+        rotation: 1.0,
+        transformOrigin: 'center center',
+        duration: 2.3,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.5,
+      });
       gsap.to(headRef.current, {
-        rotation: 2.2,
+        rotation: 2.4,
+        y: -5,
         transformOrigin: 'center bottom',
         duration: 2.1,
         repeat: -1,
@@ -49,6 +62,33 @@ export const Ultron: React.FC<CharacterProps> = ({
         ease: 'steps(6)',
         delay: 1.5,
       });
+      gsap.to([eyesRef.current, chestCoreRef.current], {
+        opacity: 0.65,
+        scale: 1.06,
+        transformOrigin: 'center center',
+        duration: 1.25,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.5,
+      });
+      if (sparksRef.current) {
+        const sparks = sparksRef.current.querySelectorAll('circle');
+        sparks.forEach((el, idx) => {
+          gsap.fromTo(
+            el,
+            { y: 10, opacity: 0 },
+            {
+              y: -34 - idx * 3,
+              opacity: 0.78,
+              duration: 1.9 + idx * 0.25,
+              repeat: -1,
+              ease: 'power1.out',
+              delay: 1.6 + idx * 0.22,
+            }
+          );
+        });
+      }
     }, rootRef);
 
     return () => ctx.revert();
@@ -166,7 +206,7 @@ export const Ultron: React.FC<CharacterProps> = ({
           />
           {/* Crimson Inner Core Slits */}
           <polygon points="150,136 168,154 150,176 132,154" fill="#0F172A" stroke="#FF1744" strokeWidth="1.8" />
-          <polygon points="150,144 160,155 150,167 140,155" fill="#FF1744" opacity={hovered ? 1 : 0.85} />
+          <polygon ref={chestCoreRef} points="150,144 160,155 150,167 140,155" fill="#FF1744" opacity={hovered ? 1 : 0.85} />
           <path d="M98 134L126 146" stroke="#FF1744" strokeWidth="2.2" />
           <path d="M202 134L174 146" stroke="#FF1744" strokeWidth="2.2" />
 
@@ -237,6 +277,17 @@ export const Ultron: React.FC<CharacterProps> = ({
           fill="#FF1744"
           opacity="0"
         />
+        {/* Subtle Crimson Cyber-Sparks */}
+        <g ref={sparksRef}>
+          {[
+            [64, 224],
+            [114, 274],
+            [184, 276],
+            [236, 222],
+          ].map(([cx, cy], idx) => (
+            <circle key={idx} cx={cx} cy={cy} r={1.7} fill="#FF1744" opacity="0" />
+          ))}
+        </g>
       </svg>
     </div>
   );

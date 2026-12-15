@@ -63,8 +63,7 @@ export const Theme: React.FC = () => {
       id="theme"
       className="section-shell"
       style={{
-        background:
-          'radial-gradient(circle at 20% 25%, rgba(0, 229, 255, 0.18) 0%, transparent 45%), radial-gradient(circle at 82% 75%, rgba(255, 23, 68, 0.1) 0%, transparent 42%), linear-gradient(155deg, #04122B 0%, #071D46 55%, #0B2A63 100%)',
+        background: 'transparent',
         color: '#FFFFFF',
       }}
     >

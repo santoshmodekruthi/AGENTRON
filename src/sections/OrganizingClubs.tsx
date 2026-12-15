@@ -36,11 +36,11 @@ export const OrganizingClubs: React.FC = () => {
           </h2>
 
           <p className="section-subtitle">
-            "Five Communities. One Vision. Building the Future of Autonomous Intelligence."
+            "Seven Communities. One Vision. Building the Future of Autonomous Intelligence."
           </p>
         </div>
 
-        {/* 5-Column Balanced Desktop Horizontal Grid / Responsive Mobile Grid */}
+        {/* Balanced 7-Club Responsive Layout (4+3 centered on desktop) */}
         <div className="organizing-clubs-grid">
           {EVENT_CONFIG.organizingClubs.map((club, idx) => (
             <motion.article
@@ -51,7 +51,7 @@ export const OrganizingClubs: React.FC = () => {
               transition={{ duration: 0.45, delay: idx * 0.08 }}
               whileHover={{ y: -7, scale: 1.02 }}
               onMouseEnter={() => soundEngine.playUiHover()}
-              className="hud-panel animate-float-gentle"
+              className="hud-panel animate-float-gentle organizing-club-card"
               style={{
                 animationDelay: `${idx * 0.3}s`,
                 padding: '1rem',

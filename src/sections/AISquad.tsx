@@ -342,13 +342,10 @@ export const AISquad: React.FC<AISquadProps> = ({ selectedAgentId }) => {
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                 <button
                   type="button"
-                  onClick={() => {
-                    setDossierOpen(false);
-                    document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="btn-cyber btn-cyber-red"
+                  onClick={() => setDossierOpen(false)}
+                  className="btn-cyber btn-cyber-cyan"
                 >
-                  Register Squad Now
+                  Close Dossier
                 </button>
               </div>
             </motion.div>

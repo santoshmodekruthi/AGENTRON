@@ -1,12 +1,14 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Calendar, Cpu, Sparkles } from 'lucide-react';
+import { Calendar, Cpu, Sparkles } from 'lucide-react';
 import { EVENT_CONFIG } from '../data/eventConfig';
+import { SQUAD_AGENTS, SquadAgent } from '../data/squad';
 import { AgentronLogo } from './AgentronLogo';
 import { HeroAtmosphere } from './HeroAtmosphere';
 import { HeroMascotRobot } from './HeroMascotRobot';
 import { Countdown } from './Countdown';
 import { AnimatedCounter } from './AnimatedCounter';
+import { CharacterCard } from './CharacterCard';
 import { soundEngine } from '../utils/soundEngine';
 
 const HolographicEarth = lazy(() =>
@@ -15,6 +17,24 @@ const HolographicEarth = lazy(() =>
 
 export const Hero: React.FC = () => {
   const [isCompactDevice, setIsCompactDevice] = useState(false);
+  const [heroTriggers, setHeroTriggers] = useState<Record<SquadAgent['id'], number>>({
+    ironman: 0,
+    hulk: 0,
+    vision: 0,
+    ultron: 0,
+  });
+
+  const handleSelectAgent = (agent: SquadAgent) => {
+    if (agent.id === 'ironman') soundEngine.playEnergyCharge();
+    if (agent.id === 'hulk') soundEngine.playGreenShockwave();
+    if (agent.id === 'vision') soundEngine.playReactorActivation();
+    if (agent.id === 'ultron') soundEngine.playRoboticAwakening();
+
+    setHeroTriggers((prev) => ({
+      ...prev,
+      [agent.id]: prev[agent.id] + 1,
+    }));
+  };
 
   useEffect(() => {
     const check = () => setIsCompactDevice(window.innerWidth < 900);
@@ -57,12 +77,27 @@ export const Hero: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
             style={{
+              position: 'relative',
+              zIndex: 4,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               textAlign: 'center',
             }}
           >
+            {/* Soft Dark Radial Contrast Shield Behind Hero Text Block */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                inset: '-1.5rem -2.5rem',
+                zIndex: -1,
+                pointerEvents: 'none',
+                background:
+                  'radial-gradient(circle, rgba(3, 6, 16, 0.85) 0%, rgba(3, 6, 16, 0.45) 55%, transparent 100%)',
+              }}
+            />
+
             <div className="section-eyebrow" style={{ marginBottom: '0.65rem' }}>
               <span className="section-eyebrow-dot" />
               <span>{EVENT_CONFIG.institution}</span>
@@ -80,9 +115,9 @@ export const Hero: React.FC = () => {
               {EVENT_CONFIG.department}
             </p>
 
-            {/* Giant Metallic AGENTRON Headline */}
+            {/* Giant High-Contrast AGENTRON Headline */}
             <h1
-              className="font-display"
+              className="font-display hero-title-agentron"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -96,17 +131,7 @@ export const Hero: React.FC = () => {
               }}
             >
               <AgentronLogo size="lg" showWordmark={false} />
-              <span style={{ display: 'inline-flex', alignItems: 'center' }}>
-                <span style={{ color: '#FFFFFF' }}>AGEN</span>
-                <span
-                  style={{
-                    color: '#00E5FF',
-                    textShadow: '0 0 26px rgba(0, 229, 255, 0.65)',
-                  }}
-                >
-                  TRON
-                </span>
-              </span>
+              <span className="hero-title-agentron">AGENTRON</span>
             </h1>
 
             <h2
@@ -207,16 +232,6 @@ export const Hero: React.FC = () => {
             >
               <button
                 type="button"
-                onClick={() => scrollTo('registration')}
-                className="btn-cyber btn-cyber-red"
-                style={{ padding: '0.95rem 1.9rem', fontSize: '0.86rem' }}
-              >
-                <span>Register Now</span>
-                <ArrowRight size={17} />
-              </button>
-
-              <button
-                type="button"
                 onClick={() => scrollTo('about')}
                 className="btn-cyber btn-cyber-primary"
               >
@@ -237,7 +252,7 @@ export const Hero: React.FC = () => {
                 { label: 'HOURS', node: <AnimatedCounter target={24} suffix="H" /> },
                 { label: 'TEAM SIZE', node: '2–4' },
                 { label: 'FEE / TEAM', node: <AnimatedCounter target={1000} prefix="₹" /> },
-                { label: 'CLUBS', node: <AnimatedCounter target={5} /> },
+                { label: 'CLUBS', node: <AnimatedCounter target={EVENT_CONFIG.organizingClubs.length} /> },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -329,6 +344,22 @@ export const Hero: React.FC = () => {
               </div>
             </div>
           </motion.div>
+        </div>
+
+        {/* 4 Avengers Character Showcase with Lifelike Animations, 3D Tilt & Depth Parallax */}
+        <div
+          className="hero-squad-panels"
+          style={{ marginTop: '2.1rem' }}
+        >
+          {SQUAD_AGENTS.map((agent, idx) => (
+            <CharacterCard
+              key={agent.id}
+              agent={agent}
+              index={idx}
+              triggerKey={heroTriggers[agent.id]}
+              onSelect={handleSelectAgent}
+            />
+          ))}
         </div>
       </div>
     </section>

@@ -144,7 +144,7 @@ export const Tracks: React.FC<TracksProps> = ({ onSelectTrack }) => {
                     onClick={() => {
                       soundEngine.playUiClick();
                       onSelectTrack(track.title);
-                      document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
+                      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                     }}
                     className="font-mono"
                     style={{

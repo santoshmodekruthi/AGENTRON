@@ -21,6 +21,7 @@ export const Vision: React.FC<CharacterProps> = ({
   const silhouetteRef = useRef<SVGGElement>(null);
   const bodyRef = useRef<SVGGElement>(null);
   const mindGemRef = useRef<SVGGElement>(null);
+  const mindBeamRef = useRef<SVGPathElement>(null);
   const wavesRef = useRef<SVGCircleElement>(null);
   const hudRef = useRef<SVGGElement>(null);
   const [hovered, setHovered] = useState(false);
@@ -39,10 +40,39 @@ export const Vision: React.FC<CharacterProps> = ({
         hud: hudRef.current as unknown as HTMLElement,
       });
 
-      // Idle levitation
+      // Idle zero-gravity levitation, Mind Stone beam glow & violet/gold aura shimmer
       gsap.to(bodyRef.current, {
         y: -12,
-        duration: 2.3,
+        rotation: -1.1,
+        transformOrigin: 'center center',
+        duration: 2.4,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.5,
+      });
+      gsap.to(mindGemRef.current, {
+        scale: 1.24,
+        transformOrigin: 'center center',
+        duration: 1.5,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.5,
+      });
+      gsap.to(mindBeamRef.current, {
+        opacity: 0.42,
+        duration: 1.6,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.5,
+      });
+      gsap.to(ringsRef.current, {
+        scale: 1.04,
+        opacity: 0.92,
+        transformOrigin: 'center center',
+        duration: 2.2,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
@@ -205,7 +235,13 @@ export const Vision: React.FC<CharacterProps> = ({
           <ellipse cx="140" cy="77" rx="5.5" ry="2.4" fill="#FDE047" />
           <ellipse cx="160" cy="77" rx="5.5" ry="2.4" fill="#FDE047" />
 
-          {/* Forehead Mind Logic Node */}
+          {/* Forehead Mind Logic Node & Beam Glow */}
+          <path
+            ref={mindBeamRef}
+            d="M150 58L130 6H170L150 58Z"
+            fill="url(#vsGold)"
+            opacity="0.16"
+          />
           <g ref={mindGemRef} style={{ transformOrigin: '150px 58px' }}>
             <polygon points="150,48 157,58 150,68 143,58" fill="#FFC400" stroke="#FFFFFF" strokeWidth="1.2" />
             <circle cx="150" cy="58" r="10" fill="#FFC400" opacity="0.28" />

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Calendar, Cpu, IndianRupee, Users } from 'lucide-react';
+import { Calendar, Cpu, IndianRupee, Users } from 'lucide-react';
 import { EVENT_CONFIG } from '../data/eventConfig';
 import { soundEngine } from '../utils/soundEngine';
 
@@ -130,21 +130,6 @@ export const About: React.FC = () => {
               </motion.article>
             );
           })}
-        </div>
-
-        <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2.25rem' }}>
-          <button
-            type="button"
-            onClick={() => {
-              soundEngine.playUiClick();
-              document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="btn-cyber btn-cyber-red"
-            style={{ padding: '1rem 2.2rem', fontSize: '0.88rem' }}
-          >
-            <span>Register Now</span>
-            <ArrowRight size={18} />
-          </button>
         </div>
       </div>
     </section>

@@ -40,12 +40,6 @@ export const EVENT_CONFIG = {
   teamSizeMin: 2,
   teamSizeMax: 4,
 
-  /**
-   * Optional backend registration endpoint.
-   * Leave as null to run the validated local confirmation & payload preview mode.
-   */
-  registrationEndpoint: null as string | null,
-
   perks: [
     {
       id: 'cash-prizes',
@@ -114,6 +108,20 @@ export const EVENT_CONFIG = {
       logoSrc: '/assets/clubs/gdg-viit.jpg',
       frameBg: '#000000',
       accent: '#38BDF8',
+    },
+    {
+      id: 'gfg',
+      name: 'GEEKS FOR GEEKS STUDENT CHAPTER VIIT',
+      logoSrc: '/assets/clubs/gfg-viit.jpg',
+      frameBg: '#FFFFFF',
+      accent: '#10B981',
+    },
+    {
+      id: 'acm',
+      name: 'ASSOCIATION FOR COMPUTING MACHINERY',
+      logoSrc: '/assets/clubs/acm-viit.jpg',
+      frameBg: '#FFFFFF',
+      accent: '#0091EA',
     },
   ] as OrganizingClub[],
 

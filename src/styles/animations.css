@@ -121,6 +121,58 @@
   }
 }
 
+@keyframes cyberGridScroll {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 0 46px, 0 0;
+  }
+}
+
+@keyframes telemetryScroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-cyber-grid {
+  animation: cyberGridScroll 3.8s linear infinite;
+}
+
+.animate-telemetry-stream {
+  animation: telemetryScroll 28s linear infinite;
+}
+
+@keyframes platformPulse {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: translateX(-50%) scaleX(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.03);
+  }
+}
+
+.animate-platform-pulse {
+  animation: platformPulse 4.5s ease-in-out infinite;
+}
+
+.hud-edge-telemetry {
+  display: none;
+}
+
+@media (min-width: 1400px) {
+  .hud-edge-telemetry {
+    display: flex;
+  }
+}
+
 .animate-cloud-slow {
   animation: cloudDriftSlow 16s ease-in-out infinite;
 }

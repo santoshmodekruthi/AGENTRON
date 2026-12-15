@@ -58,10 +58,15 @@
 }
 
 .organizing-clubs-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.15rem;
   align-items: stretch;
+}
+
+.organizing-club-card {
+  flex: 0 1 calc((100% - 3.45rem) / 4);
 }
 
 .contact-grid {
@@ -90,11 +95,10 @@
   gap: 1rem;
 }
 
-.registration-grid {
+.coordinators-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
-  gap: 2.5rem;
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .form-two-col {
@@ -107,9 +111,12 @@
   .hero-grid,
   .theme-grid,
   .squad-showcase-grid,
-  .perks-grid,
-  .registration-grid {
+  .perks-grid {
     grid-template-columns: 1fr;
+  }
+
+  .coordinators-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero-event-details {
@@ -120,8 +127,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .organizing-clubs-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .organizing-club-card {
+    flex: 0 1 calc((100% - 2.3rem) / 3);
   }
 
   .desktop-only-rail {
@@ -139,8 +146,8 @@
   .hero-commander-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .organizing-clubs-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .organizing-club-card {
+    flex: 0 1 calc((100% - 1.15rem) / 2);
   }
   .section-shell {
     padding-block: 4rem;
@@ -155,6 +162,7 @@
   }
 
   .contact-grid,
+  .coordinators-grid,
   .tracks-grid,
   .theme-pillars-grid,
   .perks-cards-grid,
@@ -170,7 +178,7 @@
 @media (max-width: 520px) {
   .hero-squad-panels,
   .hero-event-details,
-  .organizing-clubs-grid {
-    grid-template-columns: 1fr;
+  .organizing-club-card {
+    flex: 1 1 100%;
   }
 }

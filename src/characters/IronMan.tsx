@@ -25,6 +25,7 @@ export const IronMan: React.FC<CharacterProps> = ({
   const eyesRef = useRef<SVGGElement>(null);
   const repulsorRef = useRef<SVGGElement>(null);
   const blastRef = useRef<SVGCircleElement>(null);
+  const embersRef = useRef<SVGGElement>(null);
   const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
@@ -43,24 +44,53 @@ export const IronMan: React.FC<CharacterProps> = ({
         blast: blastRef.current as unknown as HTMLElement,
       });
 
-      // Idle breathing & reactor pulse
+      // Idle hovering float, reactor & repulsor flare, and rising ember sparks
       gsap.to(reactorRef.current, {
-        scale: 1.09,
+        scale: 1.12,
         transformOrigin: 'center center',
-        duration: 1.4,
+        duration: 1.35,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.6,
+      });
+      gsap.to(repulsorRef.current, {
+        scale: 1.18,
+        opacity: 1,
+        transformOrigin: 'center center',
+        duration: 1.15,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
         delay: 1.6,
       });
       gsap.to(torsoRef.current, {
-        y: -3,
-        duration: 2.2,
+        y: -6,
+        rotation: 1.2,
+        transformOrigin: 'center center',
+        duration: 2.3,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
         delay: 1.6,
       });
+      if (embersRef.current) {
+        const sparkEls = embersRef.current.querySelectorAll('circle');
+        sparkEls.forEach((el, idx) => {
+          gsap.fromTo(
+            el,
+            { y: 12, opacity: 0 },
+            {
+              y: -38 - idx * 4,
+              opacity: 0.85,
+              duration: 1.8 + idx * 0.28,
+              repeat: -1,
+              ease: 'power1.out',
+              delay: 1.5 + idx * 0.25,
+            }
+          );
+        });
+      }
     }, rootRef);
 
     return () => ctx.revert();
@@ -304,6 +334,18 @@ export const IronMan: React.FC<CharacterProps> = ({
           strokeWidth="3.5"
           opacity="0"
         />
+        {/* Subtle Rising Ember Sparks */}
+        <g ref={embersRef}>
+          {[
+            [74, 236, '#FFC400'],
+            [110, 264, '#00E5FF'],
+            [154, 272, '#FFC400'],
+            [196, 254, '#00E5FF'],
+            [236, 212, '#FFC400'],
+          ].map(([cx, cy, fill], idx) => (
+            <circle key={idx} cx={cx as number} cy={cy as number} r={1.8} fill={fill as string} opacity="0" />
+          ))}
+        </g>
       </svg>
     </div>
   );

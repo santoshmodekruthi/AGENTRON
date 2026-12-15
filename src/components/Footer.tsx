@@ -3,25 +3,31 @@ import { Calendar, PhoneCall } from 'lucide-react';
 import { EVENT_CONFIG } from '../data/eventConfig';
 import { AgentronLogo } from './AgentronLogo';
 
+interface FooterProps {
+  onNavigateHome: (sectionId?: string) => void;
+  onOpenCoordinators: () => void;
+}
+
 const FOOTER_NAV = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'Event Details' },
   { id: 'perks', label: 'Perks & Rewards' },
   { id: 'organizing-clubs', label: 'Organising Clubs' },
-  { id: 'registration', label: 'Register Now' },
-  { id: 'contact', label: 'Coordinators' },
+  { id: 'contact', label: 'Contact Us' },
 ];
 
-export const Footer: React.FC = () => {
+export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onOpenCoordinators }) => {
   return (
     <footer
       style={{
         position: 'relative',
         borderTop: '1px solid rgba(0, 229, 255, 0.28)',
-        background: 'linear-gradient(180deg, #070B10 0%, #000000 100%)',
+        background: 'rgba(5, 9, 20, 0.72)',
+        backdropFilter: 'blur(8px)',
+        WebkitBackdropFilter: 'blur(8px)',
         color: '#E2E8F0',
         paddingBlock: '3.25rem 2rem',
-        zIndex: 2,
+        zIndex: 1,
       }}
     >
       <div className="container">
@@ -79,7 +85,7 @@ export const Footer: React.FC = () => {
                     href={`#${item.id}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
+                      onNavigateHome(item.id);
                     }}
                     style={{ fontSize: '0.88rem', color: '#E2E8F0', fontWeight: 500 }}
                   >
@@ -87,6 +93,22 @@ export const Footer: React.FC = () => {
                   </a>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenCoordinators}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    padding: 0,
+                    fontSize: '0.88rem',
+                    color: '#14F1D9',
+                    fontWeight: 600,
+                  }}
+                >
+                  Coordinators
+                </button>
+              </li>
             </ul>
           </div>
 
