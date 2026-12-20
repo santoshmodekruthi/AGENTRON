@@ -2,12 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { SkipForward, Volume2, VolumeX } from 'lucide-react';
 import { buildIntroTimeline } from '../animations/introAnimation';
-import { AgentronLogo } from './AgentronLogo';
 import { IronMan } from '../characters/IronMan';
+import { CaptainAmerica } from '../characters/CaptainAmerica';
+import { Thor } from '../characters/Thor';
 import { Hulk } from '../characters/Hulk';
 import { Vision } from '../characters/Vision';
 import { Ultron } from '../characters/Ultron';
-import { SQUAD_AGENTS } from '../data/squad';
+import { CornerArc, ROUND_ARC_RADAR } from './SpiderWeb';
 import { soundEngine } from '../utils/soundEngine';
 
 interface CinematicIntroProps {
@@ -15,12 +16,63 @@ interface CinematicIntroProps {
 }
 
 const SCENE_LABELS: Record<number, string> = {
-  1: '01 // INITIALIZING DARK COMMAND GRID',
-  2: '02 // OPENING QUANTUM ENERGY PORTAL',
-  3: '03 // AGENTRON CORE ASSEMBLY',
-  4: '04 // DEPLOYING AI COMMANDERS',
-  5: '05 // SQUAD FORMATION LOCKED',
+  1: 'BOOTING J.A.R.V.I.S.',
+  2: 'ARC REACTOR ONLINE',
+  3: 'AGENTRON 2K26',
+  4: 'ASSEMBLING AVENGERS',
+  5: 'READY TO LAUNCH!',
 };
+
+const INTRO_HEROES = [
+  {
+    id: 'ironman',
+    name: 'IRON MAN',
+    role: 'ARCHITECT',
+    accent: '#C1121F',
+    bg: 'radial-gradient(circle at 50% 42%, #7F1D1D 0%, #1F0911 100%)',
+    Comp: IronMan,
+  },
+  {
+    id: 'cap',
+    name: 'CAPTAIN',
+    role: 'LEADER',
+    accent: '#1D4ED8',
+    bg: 'radial-gradient(circle at 50% 42%, #1E3A8A 0%, #0A142D 100%)',
+    Comp: CaptainAmerica,
+  },
+  {
+    id: 'thor',
+    name: 'THOR',
+    role: 'THUNDER',
+    accent: '#0284C7',
+    bg: 'radial-gradient(circle at 50% 42%, #0C4A6E 0%, #081A2E 100%)',
+    Comp: Thor,
+  },
+  {
+    id: 'hulk',
+    name: 'HULK',
+    role: 'ENGINE',
+    accent: '#15803D',
+    bg: 'radial-gradient(circle at 50% 42%, #14532D 0%, #061A10 100%)',
+    Comp: Hulk,
+  },
+  {
+    id: 'vision',
+    name: 'VISION',
+    role: 'MIND',
+    accent: '#7C3AED',
+    bg: 'radial-gradient(circle at 50% 42%, #4C1D95 0%, #170B2B 100%)',
+    Comp: Vision,
+  },
+  {
+    id: 'ultron',
+    name: 'ULTRON',
+    role: 'ADVERSARY',
+    accent: '#B91C1C',
+    bg: 'radial-gradient(circle at 50% 42%, #450A0A 0%, #11080E 100%)',
+    Comp: Ultron,
+  },
+] as const;
 
 export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onFinish }) => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -31,11 +83,11 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onFinish }) => {
   const arcsRef = useRef<SVGSVGElement>(null);
   const flashRef = useRef<HTMLDivElement>(null);
   const emblemRef = useRef<HTMLDivElement>(null);
-  const titleSubRef = useRef<HTMLParagraphElement>(null);
+  const titleSubRef = useRef<HTMLDivElement>(null);
   const squadStageRef = useRef<HTMLDivElement>(null);
   const letterRefs = useRef<HTMLSpanElement[]>([]);
   const squadRefs = useRef<HTMLDivElement[]>([]);
-  const finalBannerRef = useRef<HTMLParagraphElement>(null);
+  const finalBannerRef = useRef<HTMLDivElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   const [scene, setScene] = useState(1);
@@ -68,10 +120,12 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onFinish }) => {
           onSceneChange: (next) => setScene(next),
           onReactorIgnite: () => soundEngine.playReactorActivation(),
           onSquadReveal: (idx) => {
-            if (idx === 0) soundEngine.playMechanicalAssembly();
-            if (idx === 1) soundEngine.playGreenShockwave();
+            if (idx === 0) soundEngine.playEnergyCharge();
+            if (idx === 1) soundEngine.playMechanicalAssembly();
             if (idx === 2) soundEngine.playEnergyCharge();
-            if (idx === 3) soundEngine.playRoboticAwakening();
+            if (idx === 3) soundEngine.playGreenShockwave();
+            if (idx === 4) soundEngine.playReactorActivation();
+            if (idx === 5) soundEngine.playRoboticAwakening();
           },
           onComplete: onFinish,
         },
@@ -91,18 +145,17 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onFinish }) => {
   };
 
   const letters = 'AGENTRON'.split('');
-  const rigs = [IronMan, Hulk, Vision, Ultron];
 
   return (
     <div
       ref={rootRef}
       role="dialog"
-      aria-label="AGENTRON Cinematic Opening Sequence"
+      aria-label="AGENTRON Avengers Comic Opening Sequence"
       style={{
         position: 'fixed',
         inset: 0,
         zIndex: 1000,
-        background: '#000000',
+        background: 'linear-gradient(180deg, #09172E 0%, #0F2544 46%, #312553 76%, #B45339 100%)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -110,152 +163,218 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onFinish }) => {
         overflow: 'hidden',
       }}
     >
-      {/* Perspective Digital Grid */}
+      <style>{`
+        .intro-comic-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          padding: 0.45rem 0.95rem;
+          border: 3px solid var(--comic-ink);
+          box-shadow: 3px 3px 0 var(--comic-ink);
+          font-family: var(--font-comic);
+          font-size: 1rem;
+          letter-spacing: 0.06em;
+          cursor: pointer;
+          transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+        .intro-comic-btn:hover {
+          transform: translate(-2px, -2px);
+          box-shadow: 5px 5px 0 var(--comic-ink);
+        }
+        .intro-hero-grid {
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          gap: 0.75rem;
+          margin-top: 0.35rem;
+        }
+        @media (max-width: 900px) {
+          .intro-hero-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.55rem;
+          }
+          .intro-hero-card {
+            height: 138px !important;
+          }
+          .intro-hero-svg {
+            height: 92px !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .intro-hero-card {
+            height: 120px !important;
+          }
+          .intro-hero-svg {
+            height: 76px !important;
+          }
+        }
+      `}</style>
+
+      {/* Comic Sunburst + Halftone Ben-Day Dot Backdrop */}
       <div
         ref={gridRef}
+        aria-hidden="true"
         style={{
           position: 'absolute',
-          inset: '-25%',
+          inset: '-30%',
           backgroundImage:
-            'linear-gradient(rgba(0, 191, 255, 0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 191, 255, 0.22) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-          transform: 'perspective(640px) rotateX(60deg)',
-          maskImage: 'radial-gradient(circle at center, black 18%, transparent 72%)',
+            'repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 212, 0, 0.11) 0deg 8deg, transparent 8deg 20deg), radial-gradient(rgba(17, 17, 17, 0.22) 1.5px, transparent 1.7px)',
+          backgroundSize: 'auto, 12px 12px',
+          maskImage: 'radial-gradient(circle at center, black 22%, transparent 78%)',
           pointerEvents: 'none',
         }}
       />
 
-      {/* Top HUD Controls */}
+      {/* Corner Stark HUD Reticles */}
+      <CornerArc corner="top-left" size="clamp(90px, 14vw, 170px)" color="rgba(255, 212, 0, 0.45)" strokeWidth={1.6} />
+      <CornerArc corner="bottom-right" size="clamp(90px, 14vw, 170px)" color="rgba(56, 189, 248, 0.45)" strokeWidth={1.6} />
+
+      {/* Top Comic HUD Controls */}
       <div
         style={{
           position: 'absolute',
-          top: '1.15rem',
+          top: '1.1rem',
           left: '1.25rem',
           right: '1.25rem',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          zIndex: 12,
+          zIndex: 14,
           gap: '0.75rem',
           flexWrap: 'wrap',
         }}
       >
         <span
-          className="font-mono"
+          className="comic-sticker font-comic"
           style={{
-            fontSize: '0.72rem',
-            letterSpacing: '0.18em',
-            color: '#00E5FF',
-            opacity: 0.9,
+            background: 'var(--comic-yellow)',
+            color: 'var(--comic-ink)',
+            fontSize: 'clamp(0.95rem, 1.5vw, 1.15rem)',
+            boxShadow: '3px 3px 0 var(--comic-ink)',
           }}
         >
           {SCENE_LABELS[scene] || SCENE_LABELS[1]}
         </span>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <button
             type="button"
             onClick={() => soundEngine.toggleMute()}
-            className="btn-cyber btn-cyber-cyan"
+            className="intro-comic-btn"
             style={{
-              padding: '0.48rem 0.9rem',
-              fontSize: '0.7rem',
-              background: 'rgba(4, 16, 40, 0.85)',
-              color: '#00E5FF',
-              borderColor: 'rgba(0, 229, 255, 0.55)',
+              background: muted ? '#FFFFFF' : '#38BDF8',
+              color: 'var(--comic-ink)',
             }}
             aria-label={muted ? 'Unmute intro sound' : 'Mute intro sound'}
           >
-            {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+            {muted ? <VolumeX size={16} strokeWidth={2.6} /> : <Volume2 size={16} strokeWidth={2.6} />}
             <span>{muted ? 'SOUND: OFF' : 'SOUND: ON'}</span>
           </button>
 
           <button
             type="button"
             onClick={handleSkip}
-            className="btn-cyber btn-cyber-red"
-            style={{ padding: '0.48rem 1rem', fontSize: '0.7rem' }}
+            className="intro-comic-btn"
+            style={{
+              background: 'var(--comic-red)',
+              color: '#FFFFFF',
+            }}
           >
             <span>SKIP INTRO</span>
-            <SkipForward size={15} />
+            <SkipForward size={16} strokeWidth={2.6} />
           </button>
         </div>
       </div>
 
-      {/* Central Portal & Rings */}
+      {/* Central Stark Arc-Reactor Core & Rings */}
       <div
         ref={coreRef}
+        aria-hidden="true"
         style={{
           position: 'absolute',
-          width: '132px',
-          height: '132px',
+          width: '150px',
+          height: '150px',
           borderRadius: '50%',
           background:
-            'radial-gradient(circle, #ffffff 0%, #00E5FF 36%, rgba(0, 102, 255, 0.28) 70%, transparent 100%)',
-          boxShadow: '0 0 65px #00E5FF, 0 0 130px #0066FF',
+            'radial-gradient(circle, #FFFFFF 0%, #7DD3FC 28%, #0284C7 58%, rgba(255, 212, 0, 0.25) 78%, transparent 100%)',
+          boxShadow: '0 0 70px #38BDF8, 0 0 130px rgba(255, 212, 0, 0.55)',
           pointerEvents: 'none',
         }}
       />
       <div
         ref={ring1Ref}
+        aria-hidden="true"
         style={{
           position: 'absolute',
-          width: '280px',
-          height: '280px',
+          width: '300px',
+          height: '300px',
           borderRadius: '50%',
-          border: '2px dashed rgba(0, 229, 255, 0.72)',
+          border: '4px dashed rgba(255, 212, 0, 0.72)',
           pointerEvents: 'none',
         }}
       />
       <div
         ref={ring2Ref}
+        aria-hidden="true"
         style={{
           position: 'absolute',
-          width: '390px',
-          height: '390px',
+          width: '430px',
+          height: '430px',
           borderRadius: '50%',
-          border: '1px solid rgba(168, 85, 247, 0.5)',
+          border: '3px solid rgba(56, 189, 248, 0.58)',
           pointerEvents: 'none',
         }}
       />
       <svg
         ref={arcsRef}
-        viewBox="0 0 800 400"
+        viewBox="0 0 100 100"
+        aria-hidden="true"
         style={{
           position: 'absolute',
-          width: 'min(820px, 95vw)',
+          width: 'min(480px, 86vw)',
+          opacity: 0.4,
           pointerEvents: 'none',
         }}
       >
-        <path d="M50 200 L220 175 L265 215 L400 200" stroke="#00E5FF" strokeWidth="2" fill="none" />
-        <path d="M750 200 L580 225 L535 185 L400 200" stroke="#00BFFF" strokeWidth="2" fill="none" />
-        <path d="M400 20 L385 110 L418 140 L400 200" stroke="#A855F7" strokeWidth="1.6" fill="none" />
+        <path d={ROUND_ARC_RADAR} fill="none" stroke="#FFD400" strokeWidth="0.9" />
       </svg>
 
-      {/* Main Intro Content */}
+      {/* Main Comic Intro Stage */}
       <div
         style={{
           position: 'relative',
-          zIndex: 5,
-          width: 'min(1020px, 94vw)',
+          zIndex: 6,
+          width: 'min(1080px, 94vw)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: '0.85rem',
+          gap: '0.7rem',
         }}
       >
+        {/* Top Kicker Sticker */}
         <div ref={emblemRef}>
-          <AgentronLogo size="lg" showWordmark={false} />
+          <span
+            className="comic-sticker font-comic"
+            style={{
+              background: 'var(--comic-red)',
+              color: '#FFFFFF',
+              fontSize: 'clamp(1rem, 2vw, 1.35rem)',
+              boxShadow: '4px 4px 0 var(--comic-ink)',
+            }}
+          >
+            24 HOURS OF AGENTIC AI
+          </span>
         </div>
 
+        {/* Giant Comic AGENTRON Masthead (Matches Home Hero!) */}
         <div
-          className="font-display"
+          className="font-comic"
           style={{
             display: 'flex',
-            gap: 'clamp(0.12rem, 0.7vw, 0.4rem)',
-            fontSize: 'clamp(2.1rem, 6.2vw, 4.6rem)',
-            fontWeight: 900,
-            letterSpacing: '0.05em',
+            gap: 'clamp(0.06rem, 0.5vw, 0.25rem)',
+            fontSize: 'clamp(3.3rem, 10.5vw, 7.6rem)',
+            lineHeight: 0.9,
+            letterSpacing: '0.03em',
           }}
         >
           {letters.map((char, i) => (
@@ -266,11 +385,10 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onFinish }) => {
               }}
               style={{
                 display: 'inline-block',
-                color: i >= 4 ? '#00E5FF' : '#FFFFFF',
-                textShadow:
-                  i >= 4
-                    ? '0 0 26px rgba(0, 229, 255, 0.85)'
-                    : '0 0 22px rgba(0, 102, 255, 0.72)',
+                color: 'var(--comic-yellow)',
+                WebkitTextStroke: 'clamp(2px, 0.35vw, 4px) var(--comic-ink)',
+                paintOrder: 'stroke fill',
+                textShadow: '4px 4px 0 var(--comic-red), 8px 8px 0 var(--comic-ink)',
               }}
             >
               {char}
@@ -278,99 +396,158 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onFinish }) => {
           ))}
         </div>
 
-        <p
+        {/* Subtitle Badge Pair */}
+        <div
           ref={titleSubRef}
-          className="font-mono"
           style={{
             opacity: 0,
-            textAlign: 'center',
-            fontSize: 'clamp(0.7rem, 1.5vw, 0.95rem)',
-            color: '#FFC400',
-            letterSpacing: '0.2em',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '0.65rem',
           }}
         >
-          THE FUTURE OF AUTONOMOUS INTELLIGENCE
-        </p>
+          <span
+            className="comic-sticker font-comic"
+            style={{
+              background: 'var(--comic-blue)',
+              color: '#FFFFFF',
+              fontSize: 'clamp(1rem, 1.9vw, 1.35rem)',
+              boxShadow: '3px 3px 0 var(--comic-ink)',
+              transform: 'rotate(1.5deg)',
+            }}
+          >
+            HACKATHON 2K26
+          </span>
+          <span
+            style={{
+              fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+              fontSize: 'clamp(0.78rem, 1.3vw, 0.95rem)',
+              fontWeight: 800,
+              letterSpacing: '0.08em',
+              color: '#FFFFFF',
+              textShadow: '2px 2px 0 rgba(17,17,17,0.7)',
+            }}
+          >
+            ASSEMBLE. BUILD. SAVE THE DAY.
+          </span>
+        </div>
 
-        {/* 4 Animated Commander Slots */}
-        <div
-          ref={squadStageRef}
-          style={{
-            width: '100%',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, minmax(64px, 1fr))',
-            gap: '0.75rem',
-            marginTop: '0.4rem',
-          }}
-        >
-          {SQUAD_AGENTS.map((agent, idx) => {
-            const Comp = rigs[idx];
+        {/* All 6 Avengers Comic Card Lineup */}
+        <div ref={squadStageRef} className="intro-hero-grid" style={{ opacity: 0 }}>
+          {INTRO_HEROES.map((hero, idx) => {
+            const Comp = hero.Comp;
             return (
               <div
-                key={agent.id}
+                key={hero.id}
                 ref={(el) => {
                   if (el) squadRefs.current[idx] = el;
                 }}
+                className="comic-panel intro-hero-card"
                 style={{
                   opacity: 0,
-                  border: `1px solid ${agent.primaryColor}77`,
-                  background: 'rgba(6, 22, 46, 0.78)',
-                  padding: '0.5rem 0.35rem',
-                  height: '185px',
+                  background: '#FFFFFF',
+                  padding: '0.42rem 0.42rem 0.55rem',
+                  height: '196px',
                   display: 'flex',
                   flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  clipPath:
-                    'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
-                  boxShadow: `0 0 24px ${agent.primaryColor}33`,
+                  gap: '0.32rem',
                 }}
               >
-                <div style={{ width: '100%', height: '132px' }}>
-                  <Comp compact interactive={false} />
-                </div>
-                <span
-                  className="font-mono"
+                <div
                   style={{
-                    fontSize: '0.62rem',
-                    letterSpacing: '0.08em',
-                    color: '#F8FAFC',
-                    textAlign: 'center',
+                    position: 'relative',
+                    flex: 1,
+                    minHeight: 0,
+                    border: '2.5px solid var(--comic-ink)',
+                    backgroundImage: hero.bg,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    overflow: 'hidden',
                   }}
                 >
-                  {agent.name} – {agent.role}
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      backgroundImage: 'radial-gradient(rgba(255,255,255,0.12) 1.2px, transparent 1.3px)',
+                      backgroundSize: '8px 8px',
+                    }}
+                  />
+                  <div className="intro-hero-svg" style={{ width: '96%', height: '132px', position: 'relative', zIndex: 2 }}>
+                    <Comp compact interactive={false} />
+                  </div>
+                  <span
+                    className="comic-sticker font-comic"
+                    style={{
+                      position: 'absolute',
+                      bottom: '4px',
+                      left: '4px',
+                      background: hero.accent,
+                      color: '#FFFFFF',
+                      fontSize: '0.72rem',
+                      padding: '1px 5px',
+                      borderWidth: '2px',
+                      zIndex: 3,
+                    }}
+                  >
+                    {hero.role}
+                  </span>
+                </div>
+                <span
+                  className="font-comic"
+                  style={{
+                    fontSize: '0.96rem',
+                    lineHeight: 1,
+                    color: 'var(--comic-ink)',
+                    textAlign: 'center',
+                    textShadow: 'none',
+                  }}
+                >
+                  {hero.name}
                 </span>
               </div>
             );
           })}
         </div>
 
-        <p
+        {/* Final Comic Action Sticker */}
+        <div
           ref={finalBannerRef}
-          className="font-mono"
           style={{
             opacity: 0,
-            fontSize: '0.85rem',
-            letterSpacing: '0.24em',
-            color: '#39FF14',
-            textShadow: '0 0 16px rgba(57, 255, 20, 0.7)',
-            marginTop: '0.25rem',
+            marginTop: '0.35rem',
           }}
         >
-          COMMAND CENTER ONLINE • ENTERING AGENTRON
-        </p>
+          <span
+            className="comic-sticker font-comic"
+            style={{
+              background: 'var(--comic-yellow)',
+              color: 'var(--comic-ink)',
+              fontSize: 'clamp(1.25rem, 2.5vw, 1.8rem)',
+              padding: '0.28rem 1.15rem',
+              boxShadow: '5px 5px 0 var(--comic-ink)',
+            }}
+          >
+            AVENGERS, ASSEMBLE!
+          </span>
+        </div>
       </div>
 
-      {/* Energy Flash Overlay */}
+      {/* Stark Repulsor Flash Overlay */}
       <div
         ref={flashRef}
+        aria-hidden="true"
         style={{
           position: 'absolute',
           inset: 0,
-          background: 'radial-gradient(circle, #ffffff 0%, #00E5FF 40%, transparent 75%)',
+          background: 'radial-gradient(circle, #FFFFFF 0%, #7DD3FC 35%, rgba(255, 212, 0, 0.35) 65%, transparent 80%)',
           opacity: 0,
           pointerEvents: 'none',
-          zIndex: 8,
+          zIndex: 10,
         }}
       />
     </div>

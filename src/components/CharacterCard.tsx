@@ -62,6 +62,7 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({
     <motion.button
       type="button"
       data-interactive="true"
+      className="hero-comic-character-card"
       onClick={() => {
         soundEngine.playUiClick();
         onSelect(agent);

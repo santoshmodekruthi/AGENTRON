@@ -1,120 +1,178 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { EVENT_CONFIG } from '../data/eventConfig';
 import { soundEngine } from '../utils/soundEngine';
+import { ComicCameo } from '../components/ComicCameo';
+import { CaptainAmerica } from '../characters/CaptainAmerica';
 
+// Short names shown under each logo.
+const SHORT_LABEL: Record<string, string> = {
+  algozenith: 'AlgoZenith',
+  igniters: 'Igniters',
+  hackerrank: 'HackerRank',
+  'ieee-cis': 'IEEE CIS',
+  gdg: 'GDG VIIT',
+  gfg: 'GFG VIIT',
+  acm: 'ACM VIIT',
+};
+
+/** Section 5: the clubs that organise Agentron, as comic logo discs. */
 export const OrganizingClubs: React.FC = () => {
+  const clubs = EVENT_CONFIG.organizingClubs;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = clubs[activeIndex];
+
   return (
-    <section id="organizing-clubs" className="section-shell">
-      {/* Subtle Ambient Light Sweep Behind Logos */}
-      <div
-        aria-hidden="true"
-        className="energy-border-flow"
-        style={{
-          position: 'absolute',
-          top: '56%',
-          left: 0,
-          right: 0,
-          height: '180px',
-          transform: 'translateY(-50%)',
-          background:
-            'linear-gradient(90deg, transparent 0%, rgba(0, 191, 255, 0.16) 28%, rgba(0, 229, 255, 0.28) 50%, rgba(168, 85, 247, 0.18) 72%, transparent 100%)',
-          filter: 'blur(42px)',
-          pointerEvents: 'none',
-        }}
-      />
+    <section
+      id="organizing-clubs"
+      aria-labelledby="clubs-title"
+      style={{ padding: '4.5rem 0 5.5rem', position: 'relative', overflowX: 'clip' }}
+    >
+      <style>{`
+        .clubs-cameo { justify-content: center; margin-top: 1.4rem; }
+        .clubs-grid {
+          --logo-size: clamp(64px, 15vw, 128px);
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: clamp(1rem, 3vw, 2.2rem) clamp(0.6rem, 2.8vw, 2.2rem);
+          max-width: 820px;
+          margin: 0 auto;
+        }
+        .club-item {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.7rem;
+          width: clamp(80px, 18vw, 150px);
+          padding: 0;
+          border: none;
+          background: none;
+          cursor: pointer;
+        }
+        .club-disc {
+          display: block;
+          width: var(--logo-size);
+          height: var(--logo-size);
+          border-radius: 50%;
+          border: 4px solid var(--comic-ink);
+          overflow: hidden;
+          transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .club-disc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .club-tag {
+          font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+          white-space: nowrap;
+          transition: background-color 0.2s ease;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .club-disc { transition: none; }
+        }
+      `}</style>
 
       <div className="container">
-        <div className="section-header" style={{ marginBottom: '3rem' }}>
-          <div className="section-eyebrow">
-            <span className="section-eyebrow-dot" />
-            <span>OFFICIAL ORGANISING CLUBS</span>
-          </div>
-
-          <h2 className="section-title metallic-text">
-            Powered By Our Organising Clubs
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.45 }}
+          style={{ textAlign: 'center', marginBottom: '2.5rem' }}
+        >
+          <h2
+            id="clubs-title"
+            className="font-comic"
+            style={{
+              margin: 0,
+              fontSize: 'clamp(2.2rem, 5vw, 3.4rem)',
+              lineHeight: 1,
+              color: 'var(--comic-yellow)',
+              textShadow: '3px 3px 0 var(--comic-ink)',
+            }}
+          >
+            ASSOCIATED CLUBS
           </h2>
-
-          <p className="section-subtitle">
-            "Seven Communities. One Vision. Building the Future of Autonomous Intelligence."
+          <p
+            style={{
+              margin: '0.6rem auto 0',
+              maxWidth: '560px',
+              fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+              fontSize: '1rem',
+              fontWeight: 600,
+              color: '#E2E8F0',
+            }}
+          >
+            The {clubs.length} student clubs at VIIT behind Agentron.
           </p>
-        </div>
+          <ComicCameo
+            className="clubs-cameo"
+            avatar={<CaptainAmerica compact interactive={false} />}
+            bg="#1E3A8A"
+            alt="Captain America holding his vibranium shield"
+            name="CAPTAIN"
+            quote="Avengers assemble. Every hero starts in a club!"
+            tilt={3}
+          />
+        </motion.div>
 
-        {/* Balanced 7-Club Responsive Layout (4+3 centered on desktop) */}
-        <div className="organizing-clubs-grid">
-          {EVENT_CONFIG.organizingClubs.map((club, idx) => (
-            <motion.article
-              key={club.id}
-              initial={{ opacity: 0.9, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              whileHover={{ y: -7, scale: 1.02 }}
-              onMouseEnter={() => soundEngine.playUiHover()}
-              className="hud-panel animate-float-gentle organizing-club-card"
-              style={{
-                animationDelay: `${idx * 0.3}s`,
-                padding: '1rem',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '0.85rem',
-                borderColor: 'rgba(0, 229, 255, 0.36)',
-              }}
-            >
-              {/* Consistent Aspect-Preserving Logo Container */}
-              <div
-                style={{
-                  width: '100%',
-                  height: '138px',
-                  background: club.frameBg,
-                  border: '1px solid rgba(255, 255, 255, 0.22)',
-                  padding: '0.65rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  overflow: 'hidden',
+        <div className="clubs-grid">
+          {clubs.map((club, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <motion.button
+                key={club.id}
+                type="button"
+                className="club-item"
+                aria-label={club.name}
+                aria-pressed={isActive}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.38, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                onMouseEnter={() => setActiveIndex(index)}
+                onFocus={() => setActiveIndex(index)}
+                onClick={() => {
+                  setActiveIndex(index);
+                  soundEngine.playUiClick();
                 }}
               >
-                <img
-                  src={club.logoSrc}
-                  alt={club.name}
-                  loading="lazy"
+                <span
+                  className="club-disc"
                   style={{
-                    maxWidth: '100%',
-                    maxHeight: '100%',
-                    width: 'auto',
-                    height: 'auto',
-                    objectFit: 'contain',
-                  }}
-                />
-              </div>
-
-              <div
-                style={{
-                  minHeight: '42px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  textAlign: 'center',
-                }}
-              >
-                <h3
-                  className="font-display"
-                  style={{
-                    fontSize: '0.73rem',
-                    fontWeight: 700,
-                    letterSpacing: '0.06em',
-                    color: '#F8FAFC',
-                    lineHeight: 1.35,
+                    backgroundColor: club.frameBg,
+                    boxShadow: `${isActive ? 7 : 5}px ${isActive ? 7 : 5}px 0 var(--comic-ink)`,
+                    transform: isActive ? 'translate(-2px, -3px) rotate(-3deg)' : 'none',
                   }}
                 >
-                  {club.name}
-                </h3>
-              </div>
-            </motion.article>
-          ))}
+                  <img src={club.logoSrc} alt="" draggable={false} />
+                </span>
+                <span
+                  className="comic-sticker club-tag"
+                  style={{
+                    background: isActive ? 'var(--comic-yellow)' : '#FFFFFF',
+                    color: 'var(--comic-ink)',
+                  }}
+                >
+                  {SHORT_LABEL[club.id] ?? club.name}
+                </span>
+              </motion.button>
+            );
+          })}
         </div>
+
+        {/* Full name of the club in focus */}
+        <p
+          aria-live="polite"
+          style={{
+            margin: '2rem auto 0',
+            textAlign: 'center',
+            fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+            fontSize: '0.95rem',
+            fontWeight: 700,
+            color: '#F8FAFC',
+          }}
+        >
+          {active?.name}
+        </p>
       </div>
     </section>
   );
