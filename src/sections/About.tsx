@@ -1,12 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Users } from 'lucide-react';
 import { EVENT_CONFIG } from '../data/eventConfig';
+import { TEAMS } from '../data/teams';
 import { soundEngine } from '../utils/soundEngine';
 import { pad2, useTimeLeft } from '../components/Countdown';
 import { SpiderSquad } from '../components/SpiderSquad';
 
 interface AboutProps {
   onOpenRegister: () => void;
+  onOpenTeams: () => void;
 }
 
 // The same four facts the previous About plate showed.
@@ -38,7 +41,7 @@ const FACTS = [
 ];
 
 /** Section 3: the yellow comic "mission" panel. */
-export const About: React.FC<AboutProps> = ({ onOpenRegister }) => {
+export const About: React.FC<AboutProps> = ({ onOpenRegister, onOpenTeams }) => {
   const t = useTimeLeft(30000);
   const countdown = t.isLive ? "WE'RE LIVE!" : `${t.days}D : ${pad2(t.hours)}H : ${pad2(t.minutes)}M`;
 
@@ -241,6 +244,25 @@ export const About: React.FC<AboutProps> = ({ onOpenRegister }) => {
                 style={{ background: 'var(--comic-red)', color: '#FFFFFF', fontSize: '1.5rem' }}
               >
                 JOIN THE MISSION · {EVENT_CONFIG.registrationFeeDisplay.replace(' per team', '')}
+              </button>
+              <button
+                type="button"
+                className="mission-btn"
+                onClick={() => {
+                  soundEngine.playUiClick();
+                  onOpenTeams();
+                }}
+                style={{
+                  gap: '0.45rem',
+                  background: 'var(--comic-blue)',
+                  color: '#FFFFFF',
+                  fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+                  fontWeight: 800,
+                  fontSize: '1rem',
+                }}
+              >
+                <Users size={18} strokeWidth={2.6} />
+                Teams ({TEAMS.length})
               </button>
               <a
                 href="#dispatches"

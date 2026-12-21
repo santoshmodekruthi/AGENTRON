@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { RotateCcw, UserPlus } from 'lucide-react';
+import { RotateCcw, UserPlus, Users } from 'lucide-react';
 import { soundEngine } from '../utils/soundEngine';
 
-export type AppView = 'home' | 'register' | 'faq';
+export type AppView = 'home' | 'register' | 'faq' | 'teams';
 
 interface NavbarProps {
   activeView: AppView;
@@ -11,6 +11,7 @@ interface NavbarProps {
   onNavigateHome: (sectionId?: string) => void;
   onOpenRegister: () => void;
   onOpenFaq: () => void;
+  onOpenTeams: () => void;
   onReplayIntro?: () => void;
 }
 
@@ -20,6 +21,7 @@ const HOME_NAV_ITEMS = [
   { id: 'sponsors', label: 'Sponsors' },
   { id: 'organizing-clubs', label: 'Clubs' },
   { id: 'location', label: 'Location' },
+  { id: 'teams', label: 'Teams' },
   { id: 'faq', label: 'FAQs' },
 ];
 
@@ -32,6 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigateHome,
   onOpenRegister,
   onOpenFaq,
+  onOpenTeams,
   onReplayIntro,
 }) => {
   const [open, setOpen] = useState(false);
@@ -185,9 +188,16 @@ export const Navbar: React.FC<NavbarProps> = ({
   const handleHomeNavClick = (id: string) => {
     soundEngine.playUiClick();
     setMenu(false);
-    // FAQs is its own page; every other item is a section of the home page.
+    // FAQs and Teams are their own pages; every other item is a section of the home page.
     if (id === 'faq') onOpenFaq();
+    else if (id === 'teams') onOpenTeams();
     else onNavigateHome(id);
+  };
+
+  const handleTeamsClick = () => {
+    soundEngine.playUiClick();
+    setMenu(false);
+    onOpenTeams();
   };
 
   const handleRegisterClick = () => {
@@ -234,8 +244,26 @@ export const Navbar: React.FC<NavbarProps> = ({
             AGENTRON
           </a>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', pointerEvents: 'auto' }}>
-            {/* Hidden while the menu is open: the panel has its own Register button. */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', pointerEvents: 'auto' }}>
+            {/* Hidden while the menu is open: the panel has its own Teams and Register entries. */}
+            <button
+              type="button"
+              onClick={handleTeamsClick}
+              onMouseEnter={() => soundEngine.playUiHover()}
+              className="nav-register-btn nav-teams-btn"
+              data-hidden={open}
+              aria-hidden={open}
+              tabIndex={open ? -1 : 0}
+              style={{
+                background: activeView === 'teams' ? '#0284C7' : 'rgba(255, 212, 0, 0.96)',
+                color: activeView === 'teams' ? '#FFFFFF' : '#111111',
+                borderColor: activeView === 'teams' ? 'rgba(255, 255, 255, 0.25)' : 'rgba(17, 17, 17, 0.85)',
+              }}
+            >
+              <Users size={14} />
+              <span>Teams</span>
+            </button>
+
             <button
               type="button"
               onClick={handleRegisterClick}
@@ -309,7 +337,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               const isActive =
                 item.id === 'faq'
                   ? activeView === 'faq'
-                  : activeView === 'home' && activeSection === item.id;
+                  : item.id === 'teams'
+                    ? activeView === 'teams'
+                    : activeView === 'home' && activeSection === item.id;
               return (
                 <li key={item.id} className="sm-panel-itemWrap">
                   <a
@@ -408,7 +438,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           pointer-events: none;
         }
         @media (max-width: 440px) {
-          .nav-register-btn { font-size: 0.76rem; padding: 0.4rem 0.74rem; }
+          .nav-register-btn { font-size: 0.74rem; padding: 0.4rem 0.68rem; }
+          .nav-teams-btn span { display: none; }
+          .nav-teams-btn { padding: 0.42rem 0.56rem; }
         }
 
         .sm-toggle {

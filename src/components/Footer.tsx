@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUp, HelpCircle, MapPin, Navigation, Phone, UserPlus } from 'lucide-react';
+import { ArrowUp, HelpCircle, MapPin, Navigation, Phone, UserPlus, Users } from 'lucide-react';
 import { EVENT_CONFIG } from '../data/eventConfig';
 import { soundEngine } from '../utils/soundEngine';
 import { CornerArc } from './SpiderWeb';
@@ -11,22 +11,29 @@ interface FooterProps {
   onNavigateHome: (sectionId?: string) => void;
   onOpenRegister: () => void;
   onOpenFaq: () => void;
+  onOpenTeams: () => void;
 }
 
 const VENUE_QUERY = "Vignan's Institute of Information Technology, Duvvada, Visakhapatnam";
 const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(VENUE_QUERY)}`;
 
-// Home-page sections, plus the FAQ page.
+// Home-page sections, plus the Teams and FAQ pages.
 const EXPLORE_LINKS = [
   { label: 'Home', target: 'home' },
   { label: 'Event Details', target: 'about' },
   { label: 'Sponsors', target: 'sponsors' },
   { label: 'Associated Clubs', target: 'organizing-clubs' },
   { label: 'Venue Map', target: 'location' },
+  { label: 'Teams', target: 'teams' },
   { label: 'FAQs', target: 'faq' },
 ];
 
-export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onOpenRegister, onOpenFaq }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onNavigateHome,
+  onOpenRegister,
+  onOpenFaq,
+  onOpenTeams,
+}) => {
   const reduceMotion = useReducedMotion();
   const letters = Array.from(EVENT_CONFIG.eventName);
 
@@ -34,6 +41,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onOpenRegister, 
     e.preventDefault();
     soundEngine.playUiClick();
     if (target === 'faq') onOpenFaq();
+    else if (target === 'teams') onOpenTeams();
     else onNavigateHome(target);
   };
 
@@ -246,6 +254,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onOpenRegister, 
               <UserPlus size={18} strokeWidth={2.6} />
               REGISTER YOUR SQUAD
             </button>
+            <a className="cf-btn" href="#teams" onClick={(e) => go(e, 'teams')}>
+              <Users size={17} strokeWidth={2.6} />
+              View Teams
+            </a>
             <a className="cf-btn" href="#faq" onClick={(e) => go(e, 'faq')}>
               <HelpCircle size={17} strokeWidth={2.6} />
               Read the FAQs

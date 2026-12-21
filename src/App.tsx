@@ -10,6 +10,7 @@ import { OrganizingClubs } from './sections/OrganizingClubs';
 import { LocationMap } from './sections/LocationMap';
 import { RegisterPage } from './pages/RegisterPage';
 import { FaqPage } from './pages/FaqPage';
+import { TeamsPage } from './pages/TeamsPage';
 import { Footer } from './components/Footer';
 
 const SpaceFlightBackground = lazy(() =>
@@ -79,6 +80,12 @@ export const App: React.FC = () => {
 
   const handleOpenFaq = useCallback(() => {
     setActiveView('faq');
+    setPendingSection(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleOpenTeams = useCallback(() => {
+    setActiveView('teams');
     setPendingSection(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -200,6 +207,7 @@ export const App: React.FC = () => {
             onNavigateHome={handleNavigateHome}
             onOpenRegister={handleOpenRegister}
             onOpenFaq={handleOpenFaq}
+            onOpenTeams={handleOpenTeams}
             onReplayIntro={handleReplayIntro}
           />
 
@@ -208,11 +216,13 @@ export const App: React.FC = () => {
               <RegisterPage onBackHome={() => handleNavigateHome('home')} onOpenFaq={handleOpenFaq} />
             ) : activeView === 'faq' ? (
               <FaqPage onBackHome={() => handleNavigateHome('home')} onOpenRegister={handleOpenRegister} />
+            ) : activeView === 'teams' ? (
+              <TeamsPage onBackHome={() => handleNavigateHome('home')} />
             ) : (
               <>
                 <Hero />
                 <div className="section-divider" />
-                <About onOpenRegister={handleOpenRegister} />
+                <About onOpenRegister={handleOpenRegister} onOpenTeams={handleOpenTeams} />
                 <div className="section-divider" />
                 <Sponsors />
                 <div className="section-divider" />
@@ -227,6 +237,7 @@ export const App: React.FC = () => {
             onNavigateHome={handleNavigateHome}
             onOpenRegister={handleOpenRegister}
             onOpenFaq={handleOpenFaq}
+            onOpenTeams={handleOpenTeams}
           />
         </>
       )}
