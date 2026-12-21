@@ -12,6 +12,7 @@ interface FooterProps {
   onOpenRegister: () => void;
   onOpenFaq: () => void;
   onOpenTeams: () => void;
+  onOpenSubmissions: () => void;
 }
 
 const VENUE_QUERY = "Vignan's Institute of Information Technology, Duvvada, Visakhapatnam";
@@ -25,6 +26,7 @@ const EXPLORE_LINKS = [
   { label: 'Associated Clubs', target: 'organizing-clubs' },
   { label: 'Venue Map', target: 'location' },
   { label: 'Teams', target: 'teams' },
+  { label: 'Submissions', target: 'submissions' },
   { label: 'FAQs', target: 'faq' },
 ];
 
@@ -33,6 +35,7 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenRegister,
   onOpenFaq,
   onOpenTeams,
+  onOpenSubmissions,
 }) => {
   const reduceMotion = useReducedMotion();
   const letters = Array.from(EVENT_CONFIG.eventName);
@@ -42,6 +45,7 @@ export const Footer: React.FC<FooterProps> = ({
     soundEngine.playUiClick();
     if (target === 'faq') onOpenFaq();
     else if (target === 'teams') onOpenTeams();
+    else if (target === 'submissions') onOpenSubmissions();
     else onNavigateHome(target);
   };
 

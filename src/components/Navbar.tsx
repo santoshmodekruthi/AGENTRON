@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { RotateCcw, UserPlus, Users } from 'lucide-react';
+import { RotateCcw, UploadCloud, UserPlus, Users } from 'lucide-react';
 import { soundEngine } from '../utils/soundEngine';
 
-export type AppView = 'home' | 'register' | 'faq' | 'teams';
+export type AppView = 'home' | 'register' | 'faq' | 'teams' | 'submissions';
 
 interface NavbarProps {
   activeView: AppView;
@@ -12,6 +12,7 @@ interface NavbarProps {
   onOpenRegister: () => void;
   onOpenFaq: () => void;
   onOpenTeams: () => void;
+  onOpenSubmissions: () => void;
   onReplayIntro?: () => void;
 }
 
@@ -22,6 +23,7 @@ const HOME_NAV_ITEMS = [
   { id: 'organizing-clubs', label: 'Clubs' },
   { id: 'location', label: 'Location' },
   { id: 'teams', label: 'Teams' },
+  { id: 'submissions', label: 'Submissions' },
   { id: 'faq', label: 'FAQs' },
 ];
 
@@ -35,6 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenRegister,
   onOpenFaq,
   onOpenTeams,
+  onOpenSubmissions,
   onReplayIntro,
 }) => {
   const [open, setOpen] = useState(false);
@@ -188,9 +191,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   const handleHomeNavClick = (id: string) => {
     soundEngine.playUiClick();
     setMenu(false);
-    // FAQs and Teams are their own pages; every other item is a section of the home page.
+    // FAQs, Teams, and Submissions are their own pages; every other item is a section of the home page.
     if (id === 'faq') onOpenFaq();
     else if (id === 'teams') onOpenTeams();
+    else if (id === 'submissions') onOpenSubmissions();
     else onNavigateHome(id);
   };
 
@@ -198,6 +202,12 @@ export const Navbar: React.FC<NavbarProps> = ({
     soundEngine.playUiClick();
     setMenu(false);
     onOpenTeams();
+  };
+
+  const handleSubmissionsClick = () => {
+    soundEngine.playUiClick();
+    setMenu(false);
+    onOpenSubmissions();
   };
 
   const handleRegisterClick = () => {
@@ -244,8 +254,31 @@ export const Navbar: React.FC<NavbarProps> = ({
             AGENTRON
           </a>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', pointerEvents: 'auto' }}>
-            {/* Hidden while the menu is open: the panel has its own Teams and Register entries. */}
+          <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', pointerEvents: 'auto' }}>
+            {/* Hidden while the menu is open: the panel has its own Teams, Submissions, and Register entries. */}
+            <button
+              type="button"
+              onClick={handleSubmissionsClick}
+              onMouseEnter={() => soundEngine.playUiHover()}
+              className="nav-register-btn nav-submissions-btn"
+              data-hidden={open}
+              aria-hidden={open}
+              aria-label="Submissions"
+              tabIndex={open ? -1 : 0}
+              style={{
+                background: activeView === 'submissions' ? '#0284C7' : 'rgba(29, 78, 216, 0.94)',
+                color: '#FFFFFF',
+                borderColor: activeView === 'submissions' ? '#FFD400' : 'rgba(125, 211, 252, 0.45)',
+                boxShadow:
+                  activeView === 'submissions'
+                    ? '0 0 0 2px #FFD400, 0 4px 14px rgba(8, 15, 36, 0.45)'
+                    : '0 4px 14px rgba(8, 15, 36, 0.35)',
+              }}
+            >
+              <UploadCloud size={14} />
+              <span>Submissions</span>
+            </button>
+
             <button
               type="button"
               onClick={handleTeamsClick}
@@ -253,6 +286,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="nav-register-btn nav-teams-btn"
               data-hidden={open}
               aria-hidden={open}
+              aria-label="Teams"
               tabIndex={open ? -1 : 0}
               style={{
                 background: activeView === 'teams' ? '#0284C7' : 'rgba(255, 212, 0, 0.96)',
@@ -271,6 +305,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="nav-register-btn"
               data-hidden={open}
               aria-hidden={open}
+              aria-label="Register"
               tabIndex={open ? -1 : 0}
               style={{
                 background: activeView === 'register' ? '#0284C7' : 'rgba(239, 68, 68, 0.92)',
@@ -339,7 +374,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   ? activeView === 'faq'
                   : item.id === 'teams'
                     ? activeView === 'teams'
-                    : activeView === 'home' && activeSection === item.id;
+                    : item.id === 'submissions'
+                      ? activeView === 'submissions'
+                      : activeView === 'home' && activeSection === item.id;
               return (
                 <li key={item.id} className="sm-panel-itemWrap">
                   <a
@@ -437,10 +474,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           visibility: hidden;
           pointer-events: none;
         }
-        @media (max-width: 440px) {
-          .nav-register-btn { font-size: 0.74rem; padding: 0.4rem 0.68rem; }
+        @media (max-width: 760px) {
           .nav-teams-btn span { display: none; }
           .nav-teams-btn { padding: 0.42rem 0.56rem; }
+        }
+        @media (max-width: 640px) {
+          .nav-actions { gap: 0.38rem !important; }
+          .nav-wordmark { font-size: 1.06rem; padding: 0 0.58rem; min-height: 32px; }
+          .nav-register-btn { font-size: 0.74rem; padding: 0.4rem 0.65rem; gap: 0.3rem; }
+          .nav-register-btn:not(.nav-submissions-btn) span { display: none; }
+          .nav-register-btn:not(.nav-submissions-btn) { padding: 0.42rem 0.54rem; }
+          .sm-toggle { font-size: 0.84rem; padding: 0.46rem 0.72rem; }
         }
 
         .sm-toggle {

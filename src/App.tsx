@@ -11,6 +11,7 @@ import { LocationMap } from './sections/LocationMap';
 import { RegisterPage } from './pages/RegisterPage';
 import { FaqPage } from './pages/FaqPage';
 import { TeamsPage } from './pages/TeamsPage';
+import { SubmissionsPage } from './pages/SubmissionsPage';
 import { Footer } from './components/Footer';
 
 const SpaceFlightBackground = lazy(() =>
@@ -86,6 +87,12 @@ export const App: React.FC = () => {
 
   const handleOpenTeams = useCallback(() => {
     setActiveView('teams');
+    setPendingSection(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleOpenSubmissions = useCallback(() => {
+    setActiveView('submissions');
     setPendingSection(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -208,6 +215,7 @@ export const App: React.FC = () => {
             onOpenRegister={handleOpenRegister}
             onOpenFaq={handleOpenFaq}
             onOpenTeams={handleOpenTeams}
+            onOpenSubmissions={handleOpenSubmissions}
             onReplayIntro={handleReplayIntro}
           />
 
@@ -218,6 +226,8 @@ export const App: React.FC = () => {
               <FaqPage onBackHome={() => handleNavigateHome('home')} onOpenRegister={handleOpenRegister} />
             ) : activeView === 'teams' ? (
               <TeamsPage onBackHome={() => handleNavigateHome('home')} />
+            ) : activeView === 'submissions' ? (
+              <SubmissionsPage onBackHome={() => handleNavigateHome('home')} />
             ) : (
               <>
                 <Hero />
@@ -238,6 +248,7 @@ export const App: React.FC = () => {
             onOpenRegister={handleOpenRegister}
             onOpenFaq={handleOpenFaq}
             onOpenTeams={handleOpenTeams}
+            onOpenSubmissions={handleOpenSubmissions}
           />
         </>
       )}
